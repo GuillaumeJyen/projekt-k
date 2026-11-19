@@ -6,12 +6,13 @@
 
 from pathlib import Path
 import pygame
-from modele import pave_droit
+import modele
 
 
 
 
-test = pave_droit(1,1,1,1,1,1)
+
+test = modele.pave_droit(1,1,1,1,1,1)
 
 
 
