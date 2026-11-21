@@ -1,6 +1,6 @@
 import math
 import pygame
-from main import F,LARGEUR,HAUTEUR,PCAM
+from donnee import F,LARGEUR,HAUTEUR,PCAM
 
 class pave_droit :
     def __init__(self,longueur,largeur,hauteur,x,y,z):
