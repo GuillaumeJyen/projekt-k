@@ -1,6 +1,6 @@
 import math
 import pygame
-from main import F,LARGEUR,HAUTEUR,PCAM
+from donnees import F,LARGEUR,HAUTEUR,PCAM
 
 class pave_droit :
     def __init__(self,longueur,largeur,hauteur,x,y,z):
@@ -10,7 +10,7 @@ class pave_droit :
 
         """ on initialise la pavé droit, avec la longueur en axe z, la largeur en axe x et la hauteur en y, 
         et on donne les positions x,y,z du premier points (face avant, en bas a droite)"""
-        
+
     def defpos2D(self):
         cx,cy = LARGEUR/2,HAUTEUR/2 #on récupère la position du centre de l'écran
         for i in range(2):
@@ -22,3 +22,10 @@ class pave_droit :
         #cx+F*position3d points(y)- position3d caméra(y)/position3d(z) F correspond a la focale et cx au a la position y du centre de l'écran
         
                 """ on calcule la position des points3d en 2d pour avoir un effet de perspective crédible"""
+
+
+
+
+
+
+        
