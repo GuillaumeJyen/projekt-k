@@ -10,10 +10,10 @@ class champ_de_vue :
     
     
     def calcfrustrum(self,dist):
-        self.far,self.near  = dist,0.05 #distance minimale et maximale du frustrum
+        self.far,self.near  = dist,0.05 #distance minimale et maximale du frustum
         self.demilargeurNEAR,self.demihauteurNEAR = self.near *self.aspect * math.tan(H_FOV/2), self.near * math.tan(V_FOV/2)
         self.demilargeurFAR,self.demihauteurFAR = self.far *self.aspect * math.tan(H_FOV/2), self.far * math.tan(V_FOV/2)
-        self.matricefrustrum = [[[PCAM[0]-self.demilargeurNEAR,PCAM[1]-self.demihauteurNEAR,PCAM[2]-self.near], #NEAR
+        self.matricefrustum = [[[PCAM[0]-self.demilargeurNEAR,PCAM[1]-self.demihauteurNEAR,PCAM[2]-self.near], #NEAR
                                  [PCAM[0]-self.demilargeurNEAR,PCAM[1]+self.demihauteurNEAR,PCAM[2]-self.near],
                                  [PCAM[0]+self.demilargeurNEAR,PCAM[1]+self.demihauteurNEAR,PCAM[2]-self.near],
                                  [PCAM[0]+self.demilargeurNEAR,PCAM[1]-self.demihauteurNEAR,PCAM[2]-self.near]],
@@ -29,7 +29,7 @@ class champ_de_vue :
 #           |     |     on fais basgauvhe,hautgauche,hautdroite,basdroite
 #           1-----4
 #
-#           frustrum
+#           frustum
 #
 #
 #                           --F
