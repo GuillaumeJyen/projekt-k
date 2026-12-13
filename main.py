@@ -8,6 +8,7 @@ from pathlib import Path
 import pygame
 import affichage
 import modele
+import controlleur
 
 
 
@@ -35,11 +36,12 @@ def main():
 
 while running:
     for event in pygame.event.get():
+        controlleur.control(event)
         if event.type == pygame.QUIT:
             running = False
     
     ecran.fill(noir)
-
+    PCAM[2] += 0.001
     
     
     main()
