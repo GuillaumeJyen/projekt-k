@@ -8,7 +8,7 @@ from pathlib import Path
 import pygame
 import affichage
 import modele
-import controlleur
+from controleur import *
 
 
 
@@ -33,15 +33,15 @@ affich = affichage.afficher(ecran)
 def main():
     affich.drawforme(fov.points_afficher(test.pospoints3d),rouge)
     
-
+controleur = Controleur()
 while running:
     for event in pygame.event.get():
-        controlleur.control(event)
+        controleur.control(event)
         if event.type == pygame.QUIT:
             running = False
-    
+    controleur.deplacement()
     ecran.fill(noir)
-    PCAM[2] += 0.001
+    
     
     
     main()
