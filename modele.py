@@ -4,6 +4,7 @@ from donnees import F,LARGEUR,HAUTEUR,PCAM,H_FOV,V_FOV
 cx,cy = LARGEUR/2,HAUTEUR/2 #on récupère la position du centre de l'écran
 class pave_droit :
     def __init__(self,longueur,largeur,hauteur,x,y,z):
+
         self.posbase = [x,y,z] #position x,y,z du points de la première face en bas a gauche (attention , si les valeurs de longueur,largeur ou hauteur sont négatives, il ne sera pus a cette position)
         self.pospoints3d = [[[x,y,z],[x+largeur,y,z],[x+largeur,y+hauteur,z],[x,y+hauteur,z]],[[x,y,z+longueur],[x+largeur,y,z+longueur],[x+largeur,y+hauteur,z+longueur],[x,y+hauteur,z+longueur]]]
         self.sommetpos2d = [[[],[],[],[]],[[],[],[],[]]]
@@ -11,6 +12,12 @@ class pave_droit :
         
         """ on initialise la pavé droit, avec la longueur en axe z, la largeur en axe x et la hauteur en y, 
         et on donne les positions x,y,z du premier points (face avant, en bas a droite)"""
+    def set_position(self,longueur,largeur,hauteur,x,y,z):
+        self.posbase = [x,y,z] #position x,y,z du points de la première face en bas a gauche (attention , si les valeurs de longueur,largeur ou hauteur sont négatives, il ne sera pus a cette position)
+        self.pospoints3d = [[[x,y,z],[x+largeur,y,z],[x+largeur,y+hauteur,z],[x,y+hauteur,z]],[[x,y,z+longueur],[x+largeur,y,z+longueur],[x+largeur,y+hauteur,z+longueur],[x,y+hauteur,z+longueur]]]
+        
+        self.aspect = LARGEUR/HAUTEUR
+
 
     def defpos2D(self):
         
@@ -45,7 +52,7 @@ class champ_de_vue :
                                  [PCAM[0]+self.demilargeurNEAR,PCAM[1]+self.demihauteurNEAR,PCAM[2]-self.near],
                                  [PCAM[0]+self.demilargeurNEAR,PCAM[1]-self.demihauteurNEAR,PCAM[2]-self.near]],
                                  #FAR
-                                 [[PCAM[0]-self.demilargeurFAR,PCAM[1]-self.demihauteurFAR,PCAM[2]-self.far],
+                                    [[PCAM[0]-self.demilargeurFAR,PCAM[1]-self.demihauteurFAR,PCAM[2]-self.far],
                                   [PCAM[0]-self.demilargeurFAR,PCAM[1]+self.demihauteurFAR,PCAM[2]-self.far],
                                   [PCAM[0]+self.demilargeurFAR,PCAM[1]+self.demihauteurFAR,PCAM[2]-self.far],
                                   [PCAM[0]+self.demilargeurFAR,PCAM[1]-self.demihauteurFAR,PCAM[2]-self.far]]]
@@ -72,7 +79,7 @@ class champ_de_vue :
                     self.matricefinale.append([p1,p2]) #on calcule la position des poitns dans le champs de vue pour éviter d'avoir des traits partouts
                 else : 
                     test = (self.near - p1[2])/(p2[2] - p1[2])
-                    position_coupe = [p2[l] + test * (p2[l] - p1[l]) for l in range(3)]
+                    position_coupe = [p1[l] + test * (p2[l] - p1[l]) for l in range(3)] #bug ici résolu, l'affichage fonctionne
                     if p1[2] < self.near: self.matricefinale.append([position_coupe, p2])
                     else: self.matricefinale.append([p1, position_coupe])
 
@@ -113,7 +120,7 @@ class champ_de_vue :
 #           |     |     on fais basgauvhe,hautgauche,hautdroite,basdroite
 #           1-----4
 #
-#           frustum
+#           
 #
 #
 #                           --F

@@ -30,10 +30,10 @@ class Controleur:
                 self.droite = False
     def deplacement(self): #déplace la caméra PCAM en fonction des variables 
         if self.haut== True:
-            PCAM[1] -= 0.1
+            PCAM[1] -= 0.3
         if self.bas== True:
-            PCAM[1] += 0.1
+            PCAM[1] += 0.3
         if self.gauche== True:
-            PCAM[0] += 0.1
+            PCAM[0] += 0.3
         if self.droite== True:
-            PCAM[0] -= 0.1
+            PCAM[0] -= 0.3

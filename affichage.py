@@ -12,10 +12,10 @@ class afficher :
 
     def arrete(self,p1,p2,couleur):
         """dessine une arrête a partir de deux points et d'une couleur en rgb"""
-        pygame.draw.line(self.screen, couleur, p1, p2, 5)
+        pygame.draw.line(self.screen, couleur, p1, p2, 3)
 
-    def drawforme(self,matricesegments,couleur) : 
+    def drawforme(self,matricesegments,couleur=(255,0,0)) : 
         """dessine une forme a partir d'une matrice de segments 2d"""
         for i in matricesegments:
-            self.arrete(i[0],i[1],couleur=(255,0,0))
+            self.arrete(i[0],i[1],couleur)
 
