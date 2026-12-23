@@ -1,6 +1,8 @@
+import affichage
 from donnees import *
 import pygame
-
+from modele import *
+from affichage import *
 
 class Controleur:
     #controleur ici, utilisez la variables Pcam pour faire les déplacements Pcam est une liste Pcam = [0,0,0](x,y,z) ici on se déplacera seulement sur X et Y le déplacements sur Z sera constant
@@ -9,6 +11,8 @@ class Controleur:
         self.gauche = False
         self.haut = False
         self.bas = False
+        self.tire = False
+        self.ecran = pygame.display.set_mode((LARGEUR, HAUTEUR))
     def control(self,event):#modifer les variables de déplacement quand la touche est préssé ou relaché 
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_z:
@@ -37,3 +41,20 @@ class Controleur:
             PCAM[0] += 0.3
         if self.droite== True:
             PCAM[0] -= 0.3
+        PCAM[0] = max(-20,min(20,PCAM[0])) #limite les déplacement de l'axe x pour pas aller trop loin
+        PCAM[1] = max(-20,min(20,PCAM[1])) #pareil pour le y
+
+    def TIRE (self,event):#modifie la variables de tire quand le clique gauche est pressé ou relaché
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1:  
+                self.tire =True
+        elif event.type == pygame.MOUSEBUTTONUP:
+            if event.button == 1:  
+                self.tire = False
+    def dessiner_TIRE(self):#dessine un "laser" du bas de l'écran jusqu'au curseur de la souris quand on apuie/maintient clique gauche
+        if self.tire == True:
+            self.x=PCAM[0]+LARGEUR/2
+            self.y=PCAM[1]+HAUTEUR #pour qu'il parte du bas de l'écran 
+            pos_souris = pygame.mouse.get_pos() #prendre la position de la souris
+            pygame.draw.line(self.ecran, (255, 0, 0), (self.x, self.y), pos_souris, 2) #dessiner le laser
+            

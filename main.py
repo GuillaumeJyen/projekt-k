@@ -76,14 +76,16 @@ controleur = Controleur()
 while running:
     for event in pygame.event.get():
         controleur.control(event)
+        controleur.TIRE(event)
         if event.type == pygame.QUIT:
             running = False
     controleur.deplacement()
     ecran.fill(noir)
-    PCAM[2] +=0.1
+    #PCAM[2] +=0.1
     
     ecran.blit(police.render(f"Z caméra : {PCAM[2]:.2f}", True, (255, 255, 255)), (10, 10))
     main()
+    controleur.dessiner_TIRE() 
     pygame.display.flip()
     clock.tick(60) #limite a 60 fps la fenêtre
 
