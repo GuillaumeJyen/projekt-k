@@ -69,10 +69,20 @@ def main():
                     
                 i[0].set_position(i[1],i[2],i[3],i[4],i[5],i[6]+partie2)
             partie2 += 25
+
     
+        
+    for i in tir_actif:
+        affich.drawforme(fov.points_afficher(i.actualiser(),False),jaune)
 
     
 controleur = Controleur()
+
+
+
+
+
+
 while running:
     for event in pygame.event.get():
         controleur.control(event)
@@ -82,10 +92,13 @@ while running:
     controleur.deplacement()
     ecran.fill(noir)
     #PCAM[2] +=0.1
+
     
+
     ecran.blit(police.render(f"Z caméra : {PCAM[2]:.2f}", True, (255, 255, 255)), (10, 10))
     main()
-    controleur.dessiner_TIRE() 
+    affichage.afficher_croix(ecran)
+    #controleur.dessiner_TIRE() 
     pygame.display.flip()
     clock.tick(60) #limite a 60 fps la fenêtre
 

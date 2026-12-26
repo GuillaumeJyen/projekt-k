@@ -46,13 +46,20 @@ class Controleur:
 
     def TIRE (self,event):#modifie la variables de tire quand le clique gauche est pressé ou relaché
         if event.type == pygame.MOUSEBUTTONDOWN:
-            if event.button == 1:  
+            if event.button == 1:
+                global tir_compteur
+                tir_compteur += 1
+                temp = "tir"+str(tir_compteur)
+                temp = tir()
+                global tir_actif
+                tir_actif.append(temp)
                 self.tire =True
         elif event.type == pygame.MOUSEBUTTONUP:
             if event.button == 1:  
                 self.tire = False
     def dessiner_TIRE(self):#dessine un "laser" du bas de l'écran jusqu'au curseur de la souris quand on apuie/maintient clique gauche
         if self.tire == True:
+            
             self.x=PCAM[0]+LARGEUR/2
             self.y=PCAM[1]+HAUTEUR #pour qu'il parte du bas de l'écran 
             pos_souris = pygame.mouse.get_pos() #prendre la position de la souris

@@ -1,4 +1,4 @@
-from donnees import F,LARGEUR,HAUTEUR,PCAM, V_FOV, H_FOV, aspect
+from donnees import *
 
 import pygame
 
@@ -19,3 +19,8 @@ class afficher :
         for i in matricesegments:
             self.arrete(i[0],i[1],couleur)
 
+def afficher_croix(screen):
+    pygame.draw.line(screen,rouge,(LARGEUR/2,HAUTEUR/2-2),(LARGEUR/2,HAUTEUR/2-10),2)
+    pygame.draw.line(screen,rouge,(LARGEUR/2,HAUTEUR/2+10),(LARGEUR/2,HAUTEUR/2+3),2)
+    pygame.draw.line(screen,rouge,(LARGEUR/2+10,HAUTEUR/2),(LARGEUR/2+3,HAUTEUR/2),2)
+    pygame.draw.line(screen,rouge,(LARGEUR/2-10,HAUTEUR/2),(LARGEUR/2-2,HAUTEUR/2),2)
